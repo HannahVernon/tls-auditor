@@ -1,0 +1,415 @@
+{
+  "SourceUrl": "https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/SecAuthN/protocols-in-tls-ssl--schannel-ssp-.md",
+  "GeneratedUtc": "2026-07-07T16:28:17Z",
+  "ProfileCount": 24,
+  "Profiles": [
+    {
+      "MinBuild": 26100,
+      "Label": "Windows Server 2025 / Windows 11, version 24H2",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Not Supported",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Disabled",
+        "TLS 1.3|Server": "Enabled",
+        "SSL 3.0|Server": "Disabled",
+        "TLS 1.3|Client": "Enabled",
+        "TLS 1.1|Client": "Enabled",
+        "SSL 2.0|Client": "Not Supported"
+      }
+    },
+    {
+      "MinBuild": 22631,
+      "Label": "Windows 11, version 23H2",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "TLS 1.3|Server": "Enabled",
+        "TLS 1.3|Client": "Enabled",
+        "TLS 1.1|Client": "Enabled"
+      }
+    },
+    {
+      "MinBuild": 22621,
+      "Label": "Windows 11, version 22H2",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "TLS 1.3|Server": "Enabled",
+        "TLS 1.3|Client": "Enabled",
+        "TLS 1.1|Client": "Enabled"
+      }
+    },
+    {
+      "MinBuild": 22000,
+      "Label": "Windows 11, version 21H2",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "TLS 1.3|Server": "Enabled",
+        "TLS 1.3|Client": "Enabled",
+        "TLS 1.1|Client": "Enabled"
+      }
+    },
+    {
+      "MinBuild": 20348,
+      "Label": "Windows Server 2022",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Not Supported",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Disabled",
+        "TLS 1.3|Server": "Enabled",
+        "SSL 3.0|Server": "Disabled",
+        "TLS 1.3|Client": "Enabled",
+        "TLS 1.1|Client": "Enabled",
+        "SSL 2.0|Client": "Not Supported"
+      }
+    },
+    {
+      "MinBuild": 19045,
+      "Label": "Windows 10, version 22H2",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "TLS 1.3|Server": "Not Supported",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Enabled"
+      }
+    },
+    {
+      "MinBuild": 19044,
+      "Label": "Windows 10, version 21H2",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "TLS 1.3|Server": "Not Supported",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Enabled"
+      }
+    },
+    {
+      "MinBuild": 19043,
+      "Label": "Windows 10, version 21H1",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Not Supported",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Disabled",
+        "TLS 1.3|Server": "Not Supported",
+        "SSL 3.0|Server": "Disabled",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Enabled",
+        "SSL 2.0|Client": "Not Supported"
+      }
+    },
+    {
+      "MinBuild": 19042,
+      "Label": "Windows 10, version 20H2",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Not Supported",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Disabled",
+        "TLS 1.3|Server": "Not Supported",
+        "SSL 3.0|Server": "Disabled",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Enabled",
+        "SSL 2.0|Client": "Not Supported"
+      }
+    },
+    {
+      "MinBuild": 19041,
+      "Label": "Windows 10, version 2004",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Not Supported",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Disabled",
+        "TLS 1.3|Server": "Not Supported",
+        "SSL 3.0|Server": "Disabled",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Enabled",
+        "SSL 2.0|Client": "Not Supported"
+      }
+    },
+    {
+      "MinBuild": 18363,
+      "Label": "Windows 10, version 1909",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Not Supported",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Disabled",
+        "TLS 1.3|Server": "Not Supported",
+        "SSL 3.0|Server": "Disabled",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Enabled",
+        "SSL 2.0|Client": "Not Supported"
+      }
+    },
+    {
+      "MinBuild": 18362,
+      "Label": "Windows 10, version 1903",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Not Supported",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Disabled",
+        "TLS 1.3|Server": "Not Supported",
+        "SSL 3.0|Server": "Disabled",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Enabled",
+        "SSL 2.0|Client": "Not Supported"
+      }
+    },
+    {
+      "MinBuild": 17763,
+      "Label": "Windows 10, version 1809/Windows Server 2019",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Not Supported",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Disabled",
+        "TLS 1.3|Server": "Not Supported",
+        "SSL 3.0|Server": "Disabled",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Enabled",
+        "SSL 2.0|Client": "Not Supported"
+      }
+    },
+    {
+      "MinBuild": 17134,
+      "Label": "Windows 10, version 1803",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Not Supported",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Disabled",
+        "TLS 1.3|Server": "Not Supported",
+        "SSL 3.0|Server": "Disabled",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Enabled",
+        "SSL 2.0|Client": "Not Supported"
+      }
+    },
+    {
+      "MinBuild": 16299,
+      "Label": "Windows 10, version 1709",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "TLS 1.3|Server": "Not Supported",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Enabled"
+      }
+    },
+    {
+      "MinBuild": 15063,
+      "Label": "Windows 10, version 1703",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Not Supported",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Disabled",
+        "TLS 1.3|Server": "Not Supported",
+        "SSL 3.0|Server": "Disabled",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Enabled",
+        "SSL 2.0|Client": "Not Supported"
+      }
+    },
+    {
+      "MinBuild": 14393,
+      "Label": "Windows 10, version 1607/Windows Server 2016 Standard",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Not Supported",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Disabled",
+        "TLS 1.3|Server": "Not Supported",
+        "SSL 3.0|Server": "Disabled",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Enabled",
+        "SSL 2.0|Client": "Not Supported"
+      }
+    },
+    {
+      "MinBuild": 10586,
+      "Label": "Windows 10, version 1511",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Disabled",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Enabled",
+        "TLS 1.3|Server": "Not Supported",
+        "SSL 3.0|Server": "Enabled",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Enabled",
+        "SSL 2.0|Client": "Disabled"
+      }
+    },
+    {
+      "MinBuild": 10240,
+      "Label": "Windows 10, version 1507",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Disabled",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Enabled",
+        "TLS 1.3|Server": "Not Supported",
+        "SSL 3.0|Server": "Enabled",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Enabled",
+        "SSL 2.0|Client": "Disabled"
+      }
+    },
+    {
+      "MinBuild": 9600,
+      "Label": "Windows 8.1/Windows Server 2012 R2",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Disabled",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Enabled",
+        "TLS 1.3|Server": "Not Supported",
+        "SSL 3.0|Server": "Enabled",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Enabled",
+        "SSL 2.0|Client": "Disabled"
+      }
+    },
+    {
+      "MinBuild": 9200,
+      "Label": "Windows 8/Windows Server 2012",
+      "Protocols": {
+        "TLS 1.2|Server": "Enabled",
+        "TLS 1.1|Server": "Enabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Disabled",
+        "TLS 1.2|Client": "Enabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Enabled",
+        "TLS 1.3|Server": "Not Supported",
+        "SSL 3.0|Server": "Enabled",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Enabled",
+        "SSL 2.0|Client": "Disabled"
+      }
+    },
+    {
+      "MinBuild": 7600,
+      "Label": "Windows 7/Windows Server 2008 R2",
+      "Protocols": {
+        "TLS 1.2|Server": "Disabled",
+        "TLS 1.1|Server": "Disabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Enabled",
+        "TLS 1.2|Client": "Disabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Enabled",
+        "TLS 1.3|Server": "Not Supported",
+        "SSL 3.0|Server": "Enabled",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Disabled",
+        "SSL 2.0|Client": "Disabled"
+      }
+    },
+    {
+      "MinBuild": 6002,
+      "Label": "Windows Server 2008 with Service Pack 2 (SP2) / Windows Server 2008 with SP2",
+      "Protocols": {
+        "TLS 1.2|Server": "Disabled",
+        "TLS 1.1|Server": "Disabled",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Enabled",
+        "TLS 1.2|Client": "Disabled",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Enabled",
+        "TLS 1.3|Server": "Not Supported",
+        "SSL 3.0|Server": "Enabled",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Disabled",
+        "SSL 2.0|Client": "Disabled"
+      }
+    },
+    {
+      "MinBuild": 6000,
+      "Label": "Windows Vista/Windows Server 2008",
+      "Protocols": {
+        "TLS 1.2|Server": "Not Supported",
+        "TLS 1.1|Server": "Not Supported",
+        "TLS 1.0|Server": "Enabled",
+        "SSL 2.0|Server": "Enabled",
+        "TLS 1.2|Client": "Not Supported",
+        "TLS 1.0|Client": "Enabled",
+        "SSL 3.0|Client": "Enabled",
+        "TLS 1.3|Server": "Not Supported",
+        "SSL 3.0|Server": "Enabled",
+        "TLS 1.3|Client": "Not Supported",
+        "TLS 1.1|Client": "Not Supported",
+        "SSL 2.0|Client": "Disabled"
+      }
+    }
+  ]
+}
