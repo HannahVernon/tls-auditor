@@ -854,6 +854,8 @@ process
 
                 Write-Host ("  {0,-26} SchUseStrongCrypto={1,-9} SystemDefaultTlsVersions={2}" -f $dotNet.Label, $strongText, $defaultText)
             }
+
+            Write-Host ''
         }
         finally
         {
