@@ -31,6 +31,10 @@ No build step; it is a single script.
 # Refresh the OS-defaults data on an INTERNET-connected machine
 .\Test-TlsCompliance.ps1 -UpdateDefaults -DefaultsPath .\tls-defaults.json
 
+# Remediate: report-only by default; -Apply to write. -WhatIf/-Confirm supported.
+.\Set-TlsCompliance.ps1
+.\Set-TlsCompliance.ps1 -DisableWeakProtocols -EnableStrongProtocols -Apply -BackupPath C:\tls-backups
+
 # Parser validation (run before every commit)
 $errors = $null; $tokens = $null
 [System.Management.Automation.Language.Parser]::ParseFile("$PWD\Test-TlsCompliance.ps1", [ref]$tokens, [ref]$errors) | Out-Null
@@ -53,7 +57,7 @@ Preferences (negotiable):
 
 - Protected paths: none are generated, but never rewrite `tls-defaults.json` by hand; regenerate it with `-UpdateDefaults`.
 - Requires approval: deleting files, rewriting git history, changing branch protection, merging or deploying.
-- Safe by default: read-only analysis, running the audit (it only reads the registry), opening a pull request for review.
+- Safe by default: read-only analysis, running the audit (it only reads the registry), running the remediator without `-Apply` (report-only), opening a pull request for review.
 - Network: update mode reaches `raw.githubusercontent.com` only.  The audit itself needs no network.
 - Never delete the `dev`, `main`, or `master` branches.  Use `git switch` / `git restore`, not `git checkout`.
 - Branches: feature/fix work targets `dev`; releases merge `dev` into `main`.
@@ -64,6 +68,7 @@ Preferences (negotiable):
 - Design and data flow: see `ARCHITECTURE.md`.
 - User-facing behavior and options: see `FEATURE-GUIDE.md`.
 - Main script: `Test-TlsCompliance.ps1` (audit mode + update mode).
+- Remediator: `Set-TlsCompliance.ps1` (report-only by default; `-Apply` writes SCHANNEL/.NET registry values).
 - OS-defaults snapshot: `tls-defaults.json` (portable, consumed offline).
 - CI/CD: none yet.
 

@@ -47,6 +47,25 @@ The OS-default table ships as a portable `tls-defaults.json`.  On servers withou
 
 If no `tls-defaults.json` is present, the script falls back to a built-in snapshot of the same data.
 
+## Remediation
+
+`Set-TlsCompliance.ps1` is the companion remediator.  It writes the SCHANNEL protocol values (and optionally the .NET strong-crypto values) needed to satisfy the auditor's baseline.  It is **report-only by default** - without `-Apply` it prints the exact changes it would make and writes nothing - and it also supports the standard `-WhatIf`/`-Confirm` switches.
+
+```powershell
+# See what full hardening would change on the local machine (writes nothing)
+.\Set-TlsCompliance.ps1
+
+# Disable weak protocols and enable strong ones, backing up the keys first
+.\Set-TlsCompliance.ps1 -DisableWeakProtocols -EnableStrongProtocols -Apply -BackupPath C:\tls-backups
+
+# Server-role-only weak-protocol lockdown
+.\Set-TlsCompliance.ps1 -ServerOnly -DisableWeakProtocols -Apply
+```
+
+Action switches (`-DisableWeakProtocols`, `-EnableStrongProtocols`, `-EnableDotNetStrongCrypto`) are additive; when none is given, full hardening is planned.  `-ClientOnly`/`-ServerOnly` scope protocol changes to one role.  Registry writes and `-BackupPath` backups use the .NET registry API rather than `reg.exe`, so they work where registry-editing tools are blocked by policy and for remote machines.  Protocol changes require a **reboot** to take effect.
+
+See [FEATURE-GUIDE.md](./FEATURE-GUIDE.md) for full remediator options.
+
 ## Output
 
 Each protocol/role produces an object with, among others: `Protocol`, `Role`, `State` (configured registry state), `OSDefault` (documented default for the detected OS), `Effective` (what actually applies), and `Compliance`.  A per-machine header, a compliance rollup, and a .NET Framework strong-crypto summary are written to the host stream so they do not pollute the object pipeline.
