@@ -86,6 +86,50 @@ Unknown | Review (OS default unknown) | Review (OS default unknown)
 Get-Content .\tls-defaults.json -Raw | ConvertFrom-Json | Select-Object SourceUrl,GeneratedUtc,ProfileCount
 ```
 
+## Remediation (Set-TlsCompliance.ps1)
+
+`Set-TlsCompliance.ps1` is the companion remediator.  It writes the SCHANNEL protocol values (and, optionally, the .NET strong-crypto values) needed to satisfy the auditor's baseline.  It is **report-only by default**: without `-Apply` it prints the exact changes it would make and writes nothing.  It also supports the standard `-WhatIf` and `-Confirm` switches.
+
+```powershell
+.\Set-TlsCompliance.ps1 [-ComputerName <names>]
+    [-DisableWeakProtocols] [-EnableStrongProtocols] [-EnableDotNetStrongCrypto]
+    [-ClientOnly | -ServerOnly] [-Apply] [-BackupPath <dir>]
+```
+
+### Remediator parameters
+
+`-DisableWeakProtocols` - disable SSL 2.0, SSL 3.0, TLS 1.0, TLS 1.1 (`Enabled=0`, `DisabledByDefault=1`).
+
+`-EnableStrongProtocols` - enable TLS 1.2 and TLS 1.3 (`Enabled=1`, `DisabledByDefault=0`).  TLS 1.3 is written only on operating systems whose Schannel supports it (Windows Server 2022 / Windows 11, build 20348 and later); on older builds it is skipped with a note.
+
+`-EnableDotNetStrongCrypto` - set `SchUseStrongCrypto=1` and `SystemDefaultTlsVersions=1` on the 64-bit and 32-bit v4.0.30319 and v2.0.50727 CLR keys.
+
+The three action switches are additive.  When none is supplied, the remediator plans full hardening (all three), but still requires `-Apply` to write.
+
+`-ClientOnly` / `-ServerOnly` - restrict protocol changes to a single role.  Mutually exclusive; the .NET action is unaffected.
+
+`-Apply` - actually write the changes.  Without it the remediator is report-only.
+
+`-BackupPath` - directory to write `.reg` backups of the affected key trees before any change (only with `-Apply`).  Backups use the .NET registry API, not `reg.exe`, so they are unaffected by the `DisableRegistryTools` policy and work for remote machines too.
+
+Protocol changes take effect only after a **reboot**; the remediator prints a reminder when it makes protocol changes.
+
+### Remediation recipes
+
+```powershell
+# See what full hardening would change on the local machine (writes nothing)
+.\Set-TlsCompliance.ps1
+
+# Disable the weak protocols and enable the strong ones, with a backup first
+.\Set-TlsCompliance.ps1 -DisableWeakProtocols -EnableStrongProtocols -Apply -BackupPath C:\tls-backups
+
+# Server-role-only weak-protocol lockdown, dry-run via the standard -WhatIf channel
+.\Set-TlsCompliance.ps1 -ServerOnly -DisableWeakProtocols -Apply -WhatIf
+
+# Set the .NET strong-crypto values on a remote machine
+.\Set-TlsCompliance.ps1 -ComputerName SERVER01 -EnableDotNetStrongCrypto -Apply
+```
+
 ## Notes and limitations
 
 - The tool reports configured/effective **policy**, not a live TLS handshake.
